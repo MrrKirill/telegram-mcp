@@ -32,6 +32,7 @@ Message sent successfully:
 - [Multi-Account Setup](#multi-account-setup)
 - [Device Identity](#device-identity)
 - [Proxy Support](#proxy-support)
+- [Telegram API Transcription](#telegram-api-transcription)
 - [File Path Security](#file-path-security)
 - [Docker](#docker)
 - [Development](#development)
@@ -47,7 +48,7 @@ The server currently includes 80+ MCP tools grouped into these areas:
 - **Chats and groups:** list chats, inspect metadata, create groups/channels, join or leave chats, invite users, manage admins, bans, default permissions, slow mode, topics, invite links, common chats, read receipts, and message links.
 - **Messages:** send, schedule, edit, delete, forward, pin, unpin, mark read, reply, search, inspect context, create polls, manage reactions, inspect inline buttons, and press inline callbacks.
 - **Contacts:** list, search, add, delete, block, unblock, import, export, inspect direct chats, and find recent contact interactions.
-- **Media:** send files, download media, upload files, send voice notes, stickers, GIFs, and inspect message media.
+- **Media:** send files, download media, upload files, send voice notes, stickers, GIFs, inspect message media, and transcribe voice messages or video notes through Telegram's API.
 - **Profile and privacy:** get your own account info, update profile fields, set or delete profile photos, inspect privacy settings, get user info/photos/status, and manage bot commands.
 - **Folders and drafts:** list, create, update, reorder, and delete Telegram folders; save, list, and clear drafts.
 
@@ -292,6 +293,27 @@ Misconfigured proxy settings (unknown type, missing host/port, invalid port,
 missing MTProxy secret, or a missing `python-socks` package) cause the server
 to fail fast at startup with a clear error message instead of silently
 bypassing the proxy.
+
+## Telegram API Transcription
+
+Use `transcribe_media_message(chat_id, message_id, wait_seconds=30, account=None)`
+to transcribe Telegram voice messages and video notes through Telegram's own
+`messages.transcribeAudio` API. The tool does not download the media file and
+does not require local speech-to-text dependencies.
+
+The tool accepts message IDs returned by `get_messages` for media labeled
+`voice` or `video_note`. Regular uploaded video files, audio files, and generic
+documents are not advertised as supported.
+
+Telegram may return the transcript immediately or report that transcription is
+still pending. In the pending case, the tool waits up to `wait_seconds` for
+Telegram's `updateTranscribedAudio` update. If the update does not arrive before
+the timeout, the tool returns `status: "pending"` and the same call can be
+retried later.
+
+Telegram may require Premium or an available trial quota for transcription. When
+the account is not eligible, the tool returns a structured `status: "error"`
+response instead of downloading media or using a local fallback.
 
 ## File Path Security
 

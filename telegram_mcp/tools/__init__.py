@@ -6,6 +6,7 @@ from telegram_mcp.tools.chats import *
 from telegram_mcp.tools.messages import *
 from telegram_mcp.tools.groups import *
 from telegram_mcp.tools.media import *
+from telegram_mcp.tools.transcription import *
 from telegram_mcp.tools.profile import *
 from telegram_mcp.tools.folders import *
 from telegram_mcp.tools.events import *
