@@ -779,9 +779,7 @@ async def list_messages(
                 "date": msg.date,
                 "text": sanitize_user_content(msg.message),
             }
-            media_label = get_media_label(msg)
-            if media_label:
-                record["media"] = media_label
+            record["media"] = get_media_label(msg) or None
             grouped_id = getattr(msg, "grouped_id", None)
             if grouped_id is not None:
                 record["grouped_id"] = grouped_id
